@@ -3,31 +3,32 @@
 
 <head>
     <meta charset="UTF-8">
-    <meta http-equiv="X-AU-Compatible" content="IE=edge">
-    <meta name="viewport" content="width=device-width,initial-scale=1,0">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Educação Digital</title>
     <style>
         header {
-            background-color: rgb(0, 162, 255);
-            color: black;
+            background-color: rgb(73, 73, 255);
+            color: antiquewhite;
             text-align: center;
             max-width: 800px;
             margin: 0 auto;
-            border: 5px solid black;
+            border: 5px solid #000000;
             padding: 26px;
-
         }
 
         main {
-            background-color: rgb(0, 162, 255);
-            color: black;
+            background-color: rgb(73, 73, 255);
+            color: #f5f5ff;
             max-width: 800px;
             margin: 0 auto;
-            border: 5px solid black;
             padding: 26px;
+            border: 5px solid #000000;
+            text-align: center;
+        }
 
+        article {
             display: flex;
-
         }
 
         img {
@@ -35,7 +36,7 @@
             width: 160px;
         }
 
-        .autor{
+        .autor {
             font-weight: bold;
 
         }
@@ -44,35 +45,64 @@
 
 <body>
     <header>
-        <h1>Aulas de programação: Aprndendo HTML e CSS</h1>
-        <p>Nas próximas aulas aprendemos como produziruma página da web.</p>
+        <h1>Aulas de programação: Aprendendo HTML e CSS</h1>
+
+        <p>Aqui aprenderemos como produzir uma página da web.</p>
     </header>
 
     <main>
-        <img src="imagem1.jpeg" alt="imagem inicial do blog">
-        <div>
-            <h2 class="autor"> Meu primeiro post:</h2>
-            <p class="autor"> por: Aluno João Victor</p>
-            <p>Atáves de comandos utilizando arquivos HTML e CSS</p>
-            <P>Para isso utilizaremos o VScode</P>
-            <p>Vamos iniciar os nossos comandos...</p>
-            <p>Na próxima aula começremos os comandos</p>
-            <P>obrigdo pela atenção!!!</P>
-            <button>❤️​ <span>0</span></button>
-        </div>
+        <article>
+            <img src="imagem1.jpeg" alt="imagem inicial do blog">
+            <div>
+                <h2>Meu primero post:</h2>
+                <p class="autor"> por: João Victor</p>
+                <p>Atráves de comandos utilizando arquivos HTML e CSS</p>
+                <p>Para isso utilizaremos o VScode</p>
+                <p>Vamos iniciar os nossos comandos...</p>
+                <p>Na próxima aula começaremos os comandos </p>
+                <p>obrigado pela atenção!!!!</p>
+                <button>👍 <span>0</span></button>
+                <button>👎 <span>0</span></button>
+
+            </div>
+        </article>
+        <article>
+            <img src="imagem1.jpeg" alt="imagem inicial do blog">
+            <div>
+                <h2>Meu segundo post:</h2>
+                <p class="autor"> por: João Victor</p>
+                <p>Atráves de comandos utilizando arquivos HTML e CSS</p>
+                <p>Para isso utilizaremos o VScode</p>
+                <p>Vamos iniciar os nossos comandos...</p>
+                <p>Na próxima aula começaremos os comandos </p>
+                <p>obrigado pela atenção!!!!</p>
+                <button>👍 <span>0</span></button>
+                <button>👎 <span>0</span></button>
+            </div>
+        </article>
     </main>
 
 </body>
 
 <script>
-    const botao = document.querySelector("button");
-botao.addEventListener("click", botaoClicado);
-
-function botaoClicado() {
-console.log("fui clicado");
-let texto = botao.querySelector("span");
-texto.textContent++;
-}
-</script>
+    const botoes = document.querySelectorAll("button");
+    
+    botoes.forEach(function (botao) {
+    let curtiu = false;
+    botao.addEventListener("click", botaoClicado);
+    function botaoClicado() {
+    console.log("fui clicado");
+    let texto = botao.querySelector("span");
+    if (curtiu === false) {
+    texto.textContent++;
+    curtiu = true;
+    } else {
+    texto.textContent--;
+    curtiu = false;
+    }
+    
+    }
+    })
+    </script>
 
 </html>
